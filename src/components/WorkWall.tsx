@@ -63,10 +63,14 @@ export default function WorkWall({ projects }: { projects: Experience[] }) {
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="work-visit"
+              className="button button-secondary work-visit"
             >
-              {new URL(project.url).host}
-              <span className="sr-only"> (opens in a new tab)</span>
+              <span>
+                Check project
+                <span className="sr-only">
+                  {` ${project.name} (opens in a new tab)`}
+                </span>
+              </span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
