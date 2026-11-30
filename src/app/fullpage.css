@@ -114,80 +114,6 @@ body:has(.portfolio-deck) {
 .deck-writing-link {
   margin-top: 20px;
 }
-.deck-work .experience-navigation {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 18px;
-}
-.experience-selectors {
-  display: flex;
-  gap: 26px;
-}
-.experience-selectors button {
-  min-height: 44px;
-  color: var(--muted);
-  font-size: 14px;
-  border-bottom: 2px solid transparent;
-}
-.experience-selectors button[aria-pressed="true"] {
-  color: var(--foreground);
-  border-color: var(--accent);
-}
-.deck-work .gallery-controls {
-  width: auto;
-  margin: 0;
-  gap: 8px;
-}
-.deck-work .round-control {
-  width: 40px;
-  height: 40px;
-}
-.deck-work .experience-rail {
-  display: flex;
-  gap: 0;
-  padding: 0;
-  scroll-padding-inline: 0;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  overflow-x: auto;
-}
-.deck-work .experience-rail::-webkit-scrollbar {
-  display: none;
-}
-.deck-work .experience-card {
-  flex: 0 0 100%;
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1.65fr 1fr;
-  gap: 38px;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  align-items: center;
-}
-.deck-work .experience-media {
-  aspect-ratio: auto;
-  height: clamp(230px, 43vh, 490px);
-  border-radius: 14px;
-}
-.deck-work .experience-caption {
-  display: block;
-  padding: 0 24px 0 0;
-}
-.deck-work .experience-brand {
-  margin-bottom: 24px;
-}
-.deck-work .experience-brand h3 {
-  font-size: clamp(25px, 2.4vw, 36px);
-}
-.deck-work .experience-description > p {
-  font-size: 16px;
-  line-height: 1.85;
-}
-.deck-work .work-tags {
-  margin-top: 22px;
-}
 .deck-about-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -340,9 +266,6 @@ body:has(.portfolio-deck) {
   .deck-tools {
     gap: 0 28px;
   }
-  .deck-work .experience-card {
-    gap: 26px;
-  }
 }
 @media (max-width: 1023px) {
   .panel-content {
@@ -357,12 +280,6 @@ body:has(.portfolio-deck) {
   }
   .deck-hero-title {
     font-size: 46px;
-  }
-  .deck-work .experience-caption {
-    padding-right: 0;
-  }
-  .deck-work .experience-description > p {
-    font-size: 14px;
   }
   .deck-about-layout {
     gap: 32px;
@@ -441,51 +358,6 @@ body:has(.portfolio-deck) {
   .deck-writing-link {
     margin-top: 20px;
     font-size: 12px;
-  }
-  .deck-work .experience-navigation {
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-  .experience-selectors {
-    gap: 18px;
-    flex: 1;
-  }
-  .experience-selectors button {
-    font-size: 12px;
-    white-space: nowrap;
-  }
-  .deck-work .gallery-controls {
-    gap: 4px;
-  }
-  .deck-work .round-control {
-    width: 32px;
-    height: 32px;
-  }
-  .deck-work .round-control svg {
-    width: 17px;
-  }
-  .deck-work .experience-card {
-    display: block;
-  }
-  .deck-work .experience-media {
-    height: clamp(180px, 28vh, 320px);
-  }
-  .deck-work .experience-caption {
-    padding-top: 22px;
-  }
-  .deck-work .experience-brand {
-    margin-bottom: 12px;
-    gap: 14px;
-  }
-  .deck-work .experience-brand h3 {
-    font-size: 26px;
-  }
-  .deck-work .experience-description > p {
-    font-size: 13px;
-    line-height: 1.75;
-  }
-  .deck-work .work-tags {
-    margin-top: 14px;
   }
   .deck-about-layout {
     display: flex;
@@ -596,16 +468,6 @@ body:has(.portfolio-deck) {
   }
 }
 @media (max-width: 420px) {
-  .deck-work .experience-navigation {
-    flex-wrap: wrap;
-  }
-  .deck-work .gallery-controls {
-    display: none;
-  }
-  .experience-selectors {
-    justify-content: space-between;
-    gap: 10px;
-  }
   .deck-tool {
     gap: 9px;
   }

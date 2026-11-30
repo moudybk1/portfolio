@@ -339,115 +339,6 @@ body:has(.public-site[data-theme="light"]) {
 .work-section .section-title {
   max-width: 880px;
 }
-.gallery-controls {
-  display: flex;
-  gap: 12px;
-  justify-content: flex-end;
-  margin-top: -70px;
-  margin-bottom: 42px;
-}
-.round-control {
-  width: 56px;
-  height: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: 100%;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    transform 0.2s;
-}
-.round-control:disabled {
-  opacity: 0.32;
-}
-.round-control:not(:disabled):hover {
-  background: var(--foreground);
-  color: var(--background);
-}
-.round-control:active {
-  transform: scale(0.95);
-}
-.experience-rail {
-  position: relative;
-  display: flex;
-  gap: 28px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: max(56px, calc((100vw - 1280px) / 2));
-  padding-inline: max(56px, calc((100vw - 1280px) / 2));
-  padding-bottom: 22px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
-}
-.experience-card {
-  flex: 0 0 min(75vw, 880px);
-  min-width: 0;
-  scroll-snap-align: start;
-}
-.experience-media {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 1.95;
-  border-radius: 14px;
-  background: var(--surface);
-}
-/* Each project shows its logo as an app-style tile on a wash of its brand
-   color; logos that bring their own square fill the tile. */
-.experience-media {
-  display: grid;
-  place-items: center;
-  background: color-mix(in srgb, var(--brand, var(--muted)) 13%, var(--surface));
-}
-.experience-logo {
-  display: grid;
-  place-items: center;
-  width: clamp(72px, 24%, 120px);
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 24%;
-  background: #0d0d0d;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.08),
-    0 18px 36px -16px rgb(0 0 0 / 0.6);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.experience-logo img {
-  width: 62%;
-  height: 62%;
-  object-fit: contain;
-}
-.experience-logo[data-fill] img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.experience-card:hover .experience-logo {
-  transform: translateY(-3px);
-}
-.experience-caption {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  align-items: start;
-  gap: 30px;
-  padding-top: 28px;
-}
-.experience-brand {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.experience-brand h3 {
-  font-size: 29px;
-}
-.experience-description > p {
-  max-width: 420px;
-  font-size: 14px;
-  line-height: 1.85;
-  color: var(--muted);
-}
 .work-tags {
   display: flex;
   gap: 18px;
@@ -1052,17 +943,6 @@ body:has(.public-site[data-theme="light"]) {
   .work-section .section-title {
     max-width: 700px;
   }
-  .experience-rail {
-    padding-inline: 40px;
-    scroll-padding-inline: 40px;
-  }
-  .experience-caption {
-    grid-template-columns: 1fr 1.25fr;
-    gap: 25px;
-  }
-  .experience-brand h3 {
-    font-size: 25px;
-  }
   .about-columns {
     gap: 36px;
   }
@@ -1118,17 +998,6 @@ body:has(.public-site[data-theme="light"]) {
   }
   .work-section .section-title {
     max-width: 620px;
-  }
-  .gallery-controls {
-    margin-top: 24px;
-    margin-bottom: 28px;
-  }
-  .experience-caption {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .experience-media {
-    aspect-ratio: 1.6;
   }
   .about-columns {
     grid-template-columns: 1.25fr 1fr;
@@ -1297,43 +1166,6 @@ body:has(.public-site[data-theme="light"]) {
   }
   .work-section .section-title {
     max-width: 480px;
-  }
-  .gallery-controls {
-    margin-top: 26px;
-    gap: 9px;
-    margin-bottom: 24px;
-  }
-  .round-control {
-    width: 44px;
-    height: 44px;
-  }
-  .round-control svg {
-    width: 20px;
-  }
-  .experience-rail {
-    padding-inline: 20px;
-    scroll-padding-inline: 20px;
-    gap: 20px;
-    padding-bottom: 20px;
-  }
-  .experience-card {
-    flex-basis: 86vw;
-  }
-  .experience-media {
-    aspect-ratio: 1.45;
-  }
-  .experience-caption {
-    padding-top: 22px;
-    gap: 16px;
-  }
-  .experience-brand {
-    gap: 12px;
-  }
-  .experience-brand h3 {
-    font-size: 27px;
-  }
-  .experience-description > p {
-    font-size: 13px;
   }
   .work-tags {
     margin-top: 14px;
@@ -1569,7 +1401,6 @@ body:has(.public-site[data-theme="light"]) {
   .typing-control {
     display: none;
   }
-  .experience-logo,
   .button svg,
   .tool-logo img {
     transform: none !important;

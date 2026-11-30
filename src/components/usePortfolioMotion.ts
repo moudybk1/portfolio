@@ -24,8 +24,7 @@ const chapterMotion: Record<string, MotionGroup[]> = {
   work: [
     { selector: ".deck-label", delay: 0, distance: 8 },
     { selector: ".deck-heading h2", delay: 70, distance: 20 },
-    { selector: ".experience-navigation", delay: 140, distance: 8 },
-    { selector: ".experience-rail", delay: 220 },
+    { selector: ".work-item", delay: 140, stagger: 45, distance: 12 },
   ],
   about: [
     { selector: ".deck-label", delay: 0, distance: 8 },

@@ -8,7 +8,7 @@ import TicketDemo from "@/components/TicketDemo";
 import TypingRotate from "@/components/TypingRotate";
 import SectionLink from "@/components/SectionLink";
 import { listPublishedPosts } from "@/lib/posts";
-import WorkShowcase from "@/components/WorkShowcase";
+import WorkList from "@/components/WorkList";
 import FullPagePortfolio from "@/components/FullPagePortfolio";
 import AboutReading from "@/components/AboutReading";
 import AIPlayground from "@/components/AIPlayground";
@@ -52,7 +52,7 @@ const toolkit = [
   { name: "Sheets", role: "Operations", logo: "/logos/tools/sheets.svg" },
 ];
 
-// `brand` tints the logo panel; `fill` marks logos that bring their own tile.
+// Official marks, each on a tile tinted with its brand color.
 const work = [
   {
     name: "Nansen AI",
@@ -65,7 +65,7 @@ const work = [
   {
     name: "XAI Games",
     brand: "#ff0030",
-    logo: "/logos/xai.png",
+    logo: "/logos/xai.svg",
     description:
       "Community support for gaming users, onboarding questions, and ticket hygiene.",
     tags: ["Gaming", "Community"],
@@ -73,7 +73,7 @@ const work = [
   {
     name: "Nosana",
     brand: "#10e80c",
-    logo: "/logos/nosana.png",
+    logo: "/logos/nosana.svg",
     description:
       "Support for decentralized infrastructure users across social and help channels.",
     tags: ["DePIN", "Support Ops"],
@@ -81,16 +81,16 @@ const work = [
   {
     name: "Pyth Data",
     brand: "#7c5cff",
-    fill: true,
-    logo: "/logos/pyth.png",
+    logoSize: "50%",
+    logo: "/logos/pyth.svg",
     description:
       "Community support for a decentralized price data network, helping users and builders find their way around the ecosystem.",
     tags: ["Oracle", "Community"],
   },
   {
     name: "AELF Chain",
-    brand: "#2b5eba",
-    logo: "/logos/aelf.png",
+    brand: "#266cd3",
+    logo: "/logos/aelf.svg",
     description:
       "Support and community handling for a multi-chain Layer 1 ecosystem, from wallet questions to network updates.",
     tags: ["Layer 1", "Community"],
@@ -98,8 +98,8 @@ const work = [
   {
     name: "ZTX",
     brand: "#ffffff",
-    fill: true,
-    logo: "/logos/ztx.png",
+    logoSize: "72%",
+    logo: "/logos/ztx.svg",
     description:
       "Community support for a Web3 virtual world and creator platform, covering onboarding questions and user reports.",
     tags: ["Metaverse", "Community"],
@@ -107,7 +107,7 @@ const work = [
   {
     name: "Aurory",
     brand: "#24b6d4",
-    fill: true,
+    logoSize: "74%",
     logo: "/logos/aurory.png",
     description:
       "Community support for a Solana gaming franchise, covering player questions, onboarding and game issues.",
@@ -190,7 +190,7 @@ export default async function Home() {
                 Teams I&apos;ve helped support their users.
               </h2>
             </div>
-            <WorkShowcase projects={work} />
+            <WorkList projects={work} />
           </div>
         </div>
       </section>

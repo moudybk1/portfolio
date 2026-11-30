@@ -5,18 +5,8 @@
   .public-site .ticket-typing-cursor {
     animation: portfolio-cursor-blink 1.1s steps(1) infinite;
   }
-  .portfolio-deck .deck-work[data-active="true"]
-    .experience-card[data-selected="true"] .experience-logo,
   .portfolio-deck .deck-playground[data-active="true"] .playground-preview img {
     animation: portfolio-media-settle 1100ms cubic-bezier(.22, 1, .36, 1);
-  }
-  .portfolio-deck .deck-work[data-active="true"]
-    .experience-card[data-selected="true"] .experience-brand {
-    animation: portfolio-caption-enter 540ms cubic-bezier(.22, 1, .36, 1) both;
-  }
-  .portfolio-deck .deck-work[data-active="true"]
-    .experience-card[data-selected="true"] .experience-description {
-    animation: portfolio-caption-enter 620ms 80ms cubic-bezier(.22, 1, .36, 1) both;
   }
   .portfolio-deck .principle[open] > p {
     animation: portfolio-disclosure-enter 420ms cubic-bezier(.22, 1, .36, 1);
@@ -55,7 +45,6 @@
   .public-site .theme-toggle svg {
     transition: transform 300ms cubic-bezier(.22, 1, .36, 1);
   }
-  .public-site .round-control,
   .public-site .button {
     transition-timing-function: cubic-bezier(.22, 1, .36, 1);
   }
@@ -71,20 +60,17 @@
   .public-site .theme-toggle:hover svg {
     transform: rotate(18deg);
   }
-  .public-site .button:active,
-  .public-site .round-control:not(:disabled):active {
+  .public-site .button:active {
     transform: scale(.97);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .public-site .button,
-  .public-site .round-control,
   .public-site .contact-arrow svg,
   .public-site .theme-toggle svg {
     transition: none;
   }
-  .public-site .button:active,
-  .public-site .round-control:active {
+  .public-site .button:active {
     transform: none;
   }
 }
