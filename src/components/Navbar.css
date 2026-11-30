@@ -1,7 +1,6 @@
 /* Three stable groups: identity, page links, then availability and controls. */
 .public-site .site-header {
   background: var(--background);
-  border-bottom: 1px solid var(--border);
 }
 .public-site .nav-content {
   display: grid;

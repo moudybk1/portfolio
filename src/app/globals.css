@@ -130,7 +130,6 @@ body:has(.public-site[data-theme="light"]) {
   top: 0;
   z-index: 30;
   background: var(--header-background);
-  border-bottom: 1px solid var(--border);
 }
 .nav-content {
   display: flex;
