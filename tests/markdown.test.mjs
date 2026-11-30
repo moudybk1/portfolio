@@ -33,3 +33,17 @@ test("text after a list or code block starts a new paragraph", () => {
   assert.equal(splitParagraphs("- item\nAfter."), "- item\n\nAfter.");
   assert.equal(splitParagraphs("```\ncode\n```\nAfter."), "```\ncode\n```\n\nAfter.");
 });
+
+const { excerptFrom } = createLoader()("src/lib/markdown.ts");
+
+test("the excerpt is plain text from the opening, skipping headings and images", () => {
+  assert.equal(
+    excerptFrom("![cover](/media/x)\n\n## Intro\n\nMost **traders** lose, says [the data](https://x.y).\n- Fewer trades win."),
+    "Most traders lose, says the data. Fewer trades win.",
+  );
+});
+
+test("a long excerpt stops at a word with an ellipsis", () => {
+  const out = excerptFrom("word ".repeat(80), 40);
+  assert.ok(out.length <= 40 && out.endsWith("word…"), out);
+});

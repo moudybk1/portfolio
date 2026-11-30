@@ -27,3 +27,21 @@ export function splitParagraphs(markdown: string): string {
     })
     .join("\n");
 }
+
+// A plain-text summary for search results and link previews, taken from the
+// opening of the article when no short description was written.
+export function excerptFrom(markdown: string, limit = 160): string {
+  const text = splitParagraphs(markdown)
+    .split(/\n{2,}/)
+    .filter((block) => !/^\s*(#|!\[|```|~~~|\|)/.test(block))
+    .join(" ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/^\s*(?:[-*+]|\d+[.)]|>)\s+/gm, "")
+    .replace(/[*_`~]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length <= limit) return text;
+  const cut = text.slice(0, limit - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:.-]+$/, "")}…`;
+}

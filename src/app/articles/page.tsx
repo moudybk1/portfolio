@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import ArticleCard from "@/components/ArticleCard";
 import Reveal from "@/components/Reveal";
 import { getPostTags, listPublishedPosts } from "@/lib/posts";
+import { openGraphBase, shareImage, siteConfig } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -17,11 +18,21 @@ export const metadata: Metadata = {
     canonical: "/articles",
   },
   openGraph: {
+    ...openGraphBase,
     title: "Articles | Moudy",
     description:
       "Notes and writing about customer support, Web3 community, and the systems behind calm operations.",
     url: "/articles",
     type: "website",
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Articles | Moudy",
+    description:
+      "Notes and writing about customer support, Web3 community, and the systems behind calm operations.",
+    creator: `@${siteConfig.twitter}`,
+    images: [shareImage],
   },
 };
 

@@ -17,7 +17,8 @@ import {
   readingMinutes,
 } from "@/lib/posts";
 import { parseMediaUrl } from "@/lib/media-url";
-import { siteConfig } from "@/lib/site";
+import { excerptFrom } from "@/lib/markdown";
+import { openGraphBase, shareImage, siteConfig } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -29,37 +30,52 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post || !post.published) return { title: "Not Found" };
 
   const url = `/articles/${post.slug}`;
-  const image = post.cover_image || siteConfig.ogImage;
+  const description = describe(post);
+  const image = shareImageFor(post);
 
   return {
     title: post.title,
-    description: post.excerpt,
+    description,
     alternates: {
       canonical: url,
     },
     openGraph: {
+      ...openGraphBase,
       title: post.title,
-      description: post.excerpt,
+      description,
       url,
       type: "article",
-      publishedTime: new Date(post.created_at + "Z").toISOString(),
-      modifiedTime: new Date(post.updated_at + "Z").toISOString(),
-      authors: [siteConfig.name],
+      publishedTime: isoDate(post.created_at),
+      modifiedTime: isoDate(post.updated_at),
+      authors: [siteConfig.url],
       tags: getPostTags(post.tags),
-      images: [
-        {
-          url: image,
-          alt: post.title,
-        },
-      ],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
-      description: post.excerpt,
+      description,
       creator: `@${siteConfig.twitter}`,
       images: [image],
     },
+  };
+}
+
+type PostLike = NonNullable<Awaited<ReturnType<typeof getPostBySlug>>>;
+
+const isoDate = (timestamp: string) => new Date(timestamp + "Z").toISOString();
+
+// Search results and link previews need a description even when none was written.
+const describe = (post: PostLike) => post.excerpt || excerptFrom(post.content);
+
+// The cover, sized when it is an upload; otherwise the site's share card.
+function shareImageFor(post: PostLike) {
+  if (!post.cover_image) return shareImage;
+  const media = parseMediaUrl(post.cover_image);
+  return {
+    url: post.cover_image,
+    alt: post.title,
+    ...(media && { width: media.width, height: media.height }),
   };
 }
 
@@ -70,6 +86,21 @@ export default async function ArticlePage({ params }: Props) {
 
   const tags = getPostTags(post.tags);
   const cover = parseMediaUrl(post.cover_image);
+  const pageUrl = `${siteConfig.url}/articles/${post.slug}`;
+  // Tells Google this page is an article, by whom and when.
+  const articleData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: describe(post),
+    image: [new URL(shareImageFor(post).url, siteConfig.url).href],
+    datePublished: isoDate(post.created_at),
+    dateModified: isoDate(post.updated_at),
+    author: { "@type": "Person", name: siteConfig.name, url: siteConfig.url },
+    publisher: { "@type": "Person", name: siteConfig.name, url: siteConfig.url },
+    mainEntityOfPage: pageUrl,
+    keywords: tags.join(", ") || undefined,
+  };
   const more = (await listPublishedPosts())
     .filter((other) => other.id !== post.id)
     .slice(0, 2);
@@ -78,6 +109,12 @@ export default async function ArticlePage({ params }: Props) {
     <div className="public-site">
       <Navbar />
       <main id="main-content" className="flex-1">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(articleData).replace(/</g, "\\u003c"),
+          }}
+        />
         <article className="post">
           <header className="post-header animate-fade-up">
             <Link href="/articles" className="post-back">
