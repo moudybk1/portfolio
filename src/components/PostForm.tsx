@@ -1,21 +1,21 @@
 "use client";
 
 import "@/app/articles/articles.css";
-import {
-  useRef,
-  useState,
-  type ClipboardEvent,
-  type DragEvent,
-} from "react";
-import ArticleBody from "@/components/ArticleBody";
+import { useRef, useState, type DragEvent, type KeyboardEvent } from "react";
+import { EditorContent } from "@tiptap/react";
 import type { Post } from "@/lib/posts";
 import { uploadImageAction } from "@/app/admin/actions";
 import { prepareImage } from "@/lib/prepare-image";
+import {
+  EditorToolbar,
+  imagesIn,
+  insertImages,
+  useArticleEditor,
+} from "@/components/ArticleEditor";
 
 type Props = {
   post?: Post;
   action: (formData: FormData) => Promise<void>;
-  submitLabel: string;
 };
 
 const field =
@@ -34,27 +34,16 @@ async function uploadImage(file: File): Promise<string> {
   return result.url;
 }
 
-// "team-call_2.png" becomes "team call 2"; generic names give an empty alt.
-function altFromName(file: File): string {
-  const name = file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
-  return /^(image|img|screenshot|untitled)?\s*\d*$/i.test(name) ? "" : name;
-}
-
-const imagesIn = (files: FileList | null | undefined) =>
-  [...(files ?? [])].filter((file) => file.type.startsWith("image/"));
-
-export default function PostForm({ post, action, submitLabel }: Props) {
-  const [content, setContent] = useState(post?.content ?? "");
+export default function PostForm({ post, action }: Props) {
   const [cover, setCover] = useState(post?.cover_image ?? "");
-  const [tab, setTab] = useState<"write" | "preview">("write");
   const [uploads, setUploads] = useState(0);
-  const [dragging, setDragging] = useState<"cover" | "content" | null>(null);
+  const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
-  const editor = useRef<HTMLTextAreaElement>(null);
-  const contentPicker = useRef<HTMLInputElement>(null);
   const coverPicker = useRef<HTMLInputElement>(null);
+  const bodyPicker = useRef<HTMLInputElement>(null);
 
   async function track<T>(work: Promise<T>): Promise<T | undefined> {
+    setError("");
     setUploads((count) => count + 1);
     try {
       return await work;
@@ -65,287 +54,217 @@ export default function PostForm({ post, action, submitLabel }: Props) {
     }
   }
 
+  const upload = (file: File) => track(uploadImage(file));
+  const { editor, output } = useArticleEditor(post?.content ?? "", upload);
+
   async function addCover(files: File[]) {
     if (files.length === 0) return;
-    setError("");
-    const url = await track(uploadImage(files[0]));
+    const url = await upload(files[0]);
     if (url) setCover(url);
   }
 
-  // Each image gets a placeholder at the cursor, replaced once it is stored.
-  async function insertImages(files: File[]) {
-    if (files.length === 0) return;
-    setError("");
-    setTab("write");
-    const at = editor.current?.selectionEnd ?? content.length;
-    const stamp = Date.now();
-    const placeholders = files.map(
-      (file, index) => `![Uploading ${file.name}…](uploading-${stamp}-${index})`
-    );
-    setContent((text) => {
-      // Images are their own paragraphs: one blank line on each side.
-      const before = text.slice(0, at).replace(/\n*$/, "");
-      const after = text.slice(at).replace(/^\n*/, "");
-      return [before, ...placeholders, after].filter(Boolean).join("\n\n");
-    });
-    await Promise.all(
-      files.map(async (file, index) => {
-        const url = await track(uploadImage(file));
-        const image = url ? `![${altFromName(file)}](${url})` : "";
-        setContent((text) => text.replace(placeholders[index], () => image));
-      })
-    );
-  }
-
-  function onDragOver(event: DragEvent, target: "cover" | "content") {
-    if (![...event.dataTransfer.types].includes("Files")) return;
-    event.preventDefault();
-    setDragging(target);
-  }
-
-  function onDrop(event: DragEvent, target: "cover" | "content") {
+  function onCoverDrop(event: DragEvent) {
     const files = imagesIn(event.dataTransfer.files);
-    setDragging(null);
+    setDragging(false);
     if (files.length === 0) return;
     event.preventDefault();
-    if (target === "cover") addCover(files);
-    else insertImages(files);
+    addCover(files);
   }
 
-  function onPaste(event: ClipboardEvent<HTMLTextAreaElement>) {
-    const files = imagesIn(event.clipboardData.files);
-    if (files.length === 0) return;
+  // Enter in the title moves on to the text, as in a document.
+  function onTitleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key !== "Enter") return;
     event.preventDefault();
-    insertImages(files);
+    editor?.commands.focus("start");
   }
+
+  const busy = uploads > 0 || !editor;
+  const published = post?.published === 1;
 
   return (
-    <form action={action} className="mt-8 space-y-7">
+    <form action={action}>
       {post && <input type="hidden" name="id" value={post.id} />}
       <input type="hidden" name="cover_image" value={cover} />
+      <input
+        ref={output}
+        type="hidden"
+        name="content"
+        defaultValue={post?.content ?? ""}
+      />
 
-      <div>
-        <label htmlFor="title" className="mb-1.5 block text-sm text-muted">
-          Title
-        </label>
-        <input
-          id="title"
-          name="title"
-          required
-          defaultValue={post?.title}
-          placeholder="A great article title"
-          className={field}
-        />
-      </div>
-
-      <div>
-        <label htmlFor="excerpt" className="mb-1.5 block text-sm text-muted">
-          Excerpt{" "}
-          <span className="opacity-60">
-            (shown on cards and under the title)
-          </span>
-        </label>
-        <textarea
-          id="excerpt"
-          name="excerpt"
-          rows={2}
-          defaultValue={post?.excerpt}
-          placeholder="One or two sentences that make people want to read on."
-          className={`${field} resize-y`}
-        />
-      </div>
-
-      <div>
-        <p className="mb-1.5 text-sm text-muted">
-          Cover image{" "}
-          <span className="opacity-60">(optional, shown on cards and the article)</span>
-        </p>
-        <div
-          onDragOver={(event) => onDragOver(event, "cover")}
-          onDragLeave={() => setDragging(null)}
-          onDrop={(event) => onDrop(event, "cover")}
-          className={`overflow-hidden rounded-lg border bg-background transition-colors ${
-            dragging === "cover" ? "border-accent" : "border-line"
-          }`}
-        >
-          {cover ? (
-            <div className="flex flex-wrap items-center gap-4 p-3">
-              {/* eslint-disable-next-line @next/next/no-img-element -- admin preview of the stored URL */}
-              <img
-                src={cover}
-                alt="Cover preview"
-                className="aspect-[3/2] w-48 rounded-md bg-card object-cover"
-              />
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  className={quietButton}
-                  onClick={() => coverPicker.current?.click()}
-                  disabled={uploads > 0}
-                >
-                  Replace
-                </button>
-                <button
-                  type="button"
-                  className={quietButton}
-                  onClick={() => setCover("")}
-                >
-                  Remove
-                </button>
-              </div>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => coverPicker.current?.click()}
-              disabled={uploads > 0}
-              className="flex w-full flex-col items-center gap-1 px-4 py-8 text-sm text-muted transition-colors hover:bg-white/5 hover:text-foreground"
-            >
-              <span className="font-medium text-foreground">
-                Add a cover image
-              </span>
-              <span>Click to choose, or drop an image here</span>
-            </button>
-          )}
-        </div>
-        <input
-          ref={coverPicker}
-          type="file"
-          accept="image/*"
-          hidden
-          onChange={(event) => {
-            addCover(imagesIn(event.target.files));
-            event.target.value = "";
-          }}
-        />
-      </div>
-
-      <div>
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
-          <label htmlFor="content" className="text-sm text-muted">
-            Content <span className="opacity-60">(Markdown)</span>
-          </label>
-          <div className="flex items-center gap-2">
-            <div className="flex rounded-lg border border-line p-0.5 text-sm">
-              {(["write", "preview"] as const).map((mode) => (
-                <button
-                  key={mode}
-                  type="button"
-                  aria-pressed={tab === mode}
-                  onClick={() => setTab(mode)}
-                  className={`rounded-md px-3 py-1 capitalize transition-colors ${
-                    tab === mode
-                      ? "bg-white/10 text-foreground"
-                      : "text-muted hover:text-foreground"
-                  }`}
-                >
-                  {mode}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              className={quietButton}
-              onClick={() => contentPicker.current?.click()}
-            >
-              + Image
-            </button>
-            <input
-              ref={contentPicker}
-              type="file"
-              accept="image/*"
-              multiple
-              hidden
-              onChange={(event) => {
-                insertImages(imagesIn(event.target.files));
-                event.target.value = "";
-              }}
-            />
-          </div>
-        </div>
-        <textarea
-          ref={editor}
-          id="content"
-          name="content"
-          rows={20}
-          value={content}
-          onChange={(event) => setContent(event.target.value)}
-          onPaste={onPaste}
-          onDragOver={(event) => onDragOver(event, "content")}
-          onDragLeave={() => setDragging(null)}
-          onDrop={(event) => onDrop(event, "content")}
-          placeholder={"## Heading\n\nWrite anything you want here…"}
-          className={`${field} resize-y font-mono leading-relaxed ${
-            tab === "write" ? "" : "hidden"
-          } ${dragging === "content" ? "border-accent" : ""}`}
-        />
-        {tab === "preview" && (
-          <div className="min-h-64 rounded-lg border border-line bg-background px-6 py-8">
-            {content.trim() ? (
-              <ArticleBody content={content} />
-            ) : (
-              <p className="text-sm text-muted">Nothing to preview yet.</p>
-            )}
-          </div>
-        )}
-        <p className="mt-2 text-xs leading-relaxed text-muted">
-          Drop or paste images into the text, or use + Image. Images are
-          resized and their location data removed before upload. Add a caption
-          like this:{" "}
-          <code className="font-mono text-foreground">
-            ![Alt text](image-url &quot;Caption&quot;)
-          </code>
-        </p>
-      </div>
-
-      <div>
-        <label htmlFor="tags" className="mb-1.5 block text-sm text-muted">
-          Tags <span className="opacity-60">(comma separated)</span>
-        </label>
-        <input
-          id="tags"
-          name="tags"
-          defaultValue={post?.tags}
-          placeholder="web3, support, notes"
-          className={field}
-        />
-      </div>
-
-      <label className="flex items-center gap-2.5 text-sm">
-        <input
-          type="checkbox"
-          name="published"
-          defaultChecked={post ? post.published === 1 : false}
-          className="h-4 w-4 accent-[var(--accent)]"
-        />
-        Publish this article
-      </label>
-
-      {(error || uploads > 0) && (
+      <EditorToolbar
+        editor={editor}
+        onAddImage={() => bodyPicker.current?.click()}
+      >
         <p
           role={error ? "alert" : "status"}
           className={`text-sm ${error ? "text-red-400" : "text-muted"}`}
         >
           {error ||
-            `Uploading ${uploads} image${uploads === 1 ? "" : "s"}…`}
+            (uploads > 0 &&
+              `Uploading ${uploads} image${uploads === 1 ? "" : "s"}…`)}
         </p>
-      )}
-
-      <div className="flex items-center gap-3 border-t border-line pt-6">
+        {/* The button pressed decides whether the article is public. */}
+        <button type="submit" disabled={busy} className={quietButton}>
+          {published ? "Unpublish" : "Save draft"}
+        </button>
         <button
           type="submit"
-          disabled={uploads > 0}
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+          name="published"
+          value="on"
+          disabled={busy}
+          className="rounded-lg bg-accent px-4 py-1.5 text-sm font-medium text-black transition-opacity hover:opacity-90 disabled:opacity-50"
         >
-          {submitLabel}
+          {published ? "Save changes" : "Publish"}
         </button>
-        <a
-          href="/admin"
-          className="rounded-lg border border-line px-5 py-2.5 text-sm text-muted transition-colors hover:bg-white/5 hover:text-foreground"
-        >
-          Cancel
-        </a>
+      </EditorToolbar>
+      <input
+        ref={bodyPicker}
+        type="file"
+        accept="image/*"
+        multiple
+        hidden
+        onChange={(event) => {
+          if (editor) insertImages(editor, imagesIn(event.target.files), upload);
+          event.target.value = "";
+        }}
+      />
+
+      <label htmlFor="title" className="sr-only">
+        Title
+      </label>
+      <textarea
+        id="title"
+        name="title"
+        required
+        rows={1}
+        defaultValue={post?.title}
+        placeholder="Title"
+        onKeyDown={onTitleKeyDown}
+        className="editor-title mt-10"
+      />
+
+      <div className="mt-8 min-h-[50vh]">
+        <EditorContent editor={editor} />
       </div>
+      <p className="mt-6 text-sm text-muted">
+        Select text to style it with the toolbar. To add a picture, use Image
+        or drop or paste it into the text, then type its caption underneath.
+      </p>
+
+      <section
+        aria-labelledby="details-heading"
+        className="mt-14 space-y-6 border-t border-line pt-8"
+      >
+        <h2 id="details-heading" className="text-lg font-semibold">
+          Article details
+        </h2>
+
+        <div>
+          <p className="mb-1.5 text-sm text-muted">
+            Cover image{" "}
+            <span className="opacity-60">(optional, shown on cards and above the text)</span>
+          </p>
+          <div
+            onDragOver={(event) => {
+              if (![...event.dataTransfer.types].includes("Files")) return;
+              event.preventDefault();
+              setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={onCoverDrop}
+            className={`overflow-hidden rounded-lg border bg-background transition-colors ${
+              dragging ? "border-accent" : "border-line"
+            }`}
+          >
+            {cover ? (
+              <div className="flex flex-wrap items-center gap-4 p-3">
+                {/* eslint-disable-next-line @next/next/no-img-element -- admin preview of the stored URL */}
+                <img
+                  src={cover}
+                  alt="Cover preview"
+                  className="aspect-[3/2] w-48 rounded-md bg-card object-cover"
+                />
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    className={quietButton}
+                    onClick={() => coverPicker.current?.click()}
+                    disabled={uploads > 0}
+                  >
+                    Replace
+                  </button>
+                  <button
+                    type="button"
+                    className={quietButton}
+                    onClick={() => setCover("")}
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => coverPicker.current?.click()}
+                disabled={uploads > 0}
+                className="flex w-full flex-col items-center gap-1 px-4 py-8 text-sm text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+              >
+                <span className="font-medium text-foreground">
+                  Add a cover image
+                </span>
+                <span>Click to choose, or drop an image here</span>
+              </button>
+            )}
+          </div>
+          <input
+            ref={coverPicker}
+            type="file"
+            accept="image/*"
+            hidden
+            onChange={(event) => {
+              addCover(imagesIn(event.target.files));
+              event.target.value = "";
+            }}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="excerpt" className="mb-1.5 block text-sm text-muted">
+            Short description{" "}
+            <span className="opacity-60">(optional, shown on cards and under the title)</span>
+          </label>
+          <textarea
+            id="excerpt"
+            name="excerpt"
+            rows={2}
+            defaultValue={post?.excerpt}
+            placeholder="One or two sentences that make people want to read on."
+            className={`${field} resize-y`}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="tags" className="mb-1.5 block text-sm text-muted">
+            Tags <span className="opacity-60">(comma separated)</span>
+          </label>
+          <input
+            id="tags"
+            name="tags"
+            defaultValue={post?.tags}
+            placeholder="web3, support, notes"
+            className={field}
+          />
+        </div>
+
+        {post && (
+          <p className="text-sm text-muted">
+            Address:{" "}
+            <span className="font-mono text-foreground">/articles/{post.slug}</span>
+            {" "}(stays the same when the title changes)
+          </p>
+        )}
+      </section>
     </form>
   );
 }

@@ -3,6 +3,8 @@ import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { ElementContent } from "hast";
 import { parseMediaUrl } from "@/lib/media-url";
+import { splitParagraphs } from "@/lib/markdown";
+import { readingFont } from "@/lib/reading-font";
 
 const isImage = (child: ElementContent) =>
   child.type === "element" && child.tagName === "img";
@@ -29,7 +31,7 @@ const components: Components = {
             alt={alt ?? ""}
             width={media.width}
             height={media.height}
-            sizes="(max-width: 767px) calc(100vw - 40px), 720px"
+            sizes="(max-width: 767px) calc(100vw - 40px), 840px"
           />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element -- external URLs are not optimized
@@ -62,9 +64,9 @@ const components: Components = {
 
 export default function ArticleBody({ content }: { content: string }) {
   return (
-    <div className="article-body">
+    <div className={`article-body ${readingFont.variable}`}>
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
-        {content}
+        {splitParagraphs(content)}
       </ReactMarkdown>
     </div>
   );

@@ -72,7 +72,7 @@ async function requireAuth(): Promise<void> {
 function postInput(formData: FormData) {
   const coverImage = String(formData.get("cover_image") || "").trim();
   return {
-    title: String(formData.get("title") || "").trim(),
+    title: String(formData.get("title") || "").replace(/\s+/g, " ").trim(),
     excerpt: String(formData.get("excerpt") || "").trim(),
     content: String(formData.get("content") || ""),
     tags: String(formData.get("tags") || "").trim(),

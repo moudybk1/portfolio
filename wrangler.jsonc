@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-17",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "moudy.xyz", "custom_domain": true },
+    { "pattern": "www.moudy.xyz", "custom_domain": true }
+  ],
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "portfolio"
+    }
+  ],
+  // Run next to the Turso database (aws-ap-northeast-1): pages make several
+  // sequential queries, and each one otherwise crosses from the visitor's edge.
+  "placement": {
+    "region": "aws:ap-northeast-1"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
