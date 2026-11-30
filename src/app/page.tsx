@@ -8,7 +8,7 @@ import TicketDemo from "@/components/TicketDemo";
 import TypingRotate from "@/components/TypingRotate";
 import SectionLink from "@/components/SectionLink";
 import { listPublishedPosts } from "@/lib/posts";
-import WorkList from "@/components/WorkList";
+import WorkWall from "@/components/WorkWall";
 import FullPagePortfolio from "@/components/FullPagePortfolio";
 import AboutReading from "@/components/AboutReading";
 import AIPlayground from "@/components/AIPlayground";
@@ -190,7 +190,7 @@ export default async function Home() {
                 Teams I&apos;ve helped support their users.
               </h2>
             </div>
-            <WorkList projects={work} />
+            <WorkWall projects={work} />
           </div>
         </div>
       </section>
