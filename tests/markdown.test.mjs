@@ -47,3 +47,7 @@ test("a long excerpt stops at a word with an ellipsis", () => {
   const out = excerptFrom("word ".repeat(80), 40);
   assert.ok(out.length <= 40 && out.endsWith("word…"), out);
 });
+
+test("HTML entities in pasted text become the characters they stand for", () => {
+  assert.equal(excerptFrom("The S&amp;P 500 fell &#8212; again &lt;3"), "The S&P 500 fell — again <3");
+});

@@ -39,6 +39,13 @@ export function excerptFrom(markdown: string, limit = 160): string {
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/^\s*(?:[-*+]|\d+[.)]|>)\s+/gm, "")
     .replace(/[*_`~]/g, "")
+    // Pasted text can carry HTML entities, which Markdown shows as characters.
+    .replace(/&(#x?[\da-f]+|amp|lt|gt|quot|apos|nbsp);/gi, (entity, code: string) => {
+      const named: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+      if (code[0] !== "#") return named[code.toLowerCase()];
+      const point = code[1].toLowerCase() === "x" ? parseInt(code.slice(2), 16) : Number(code.slice(1));
+      return Number.isNaN(point) ? entity : String.fromCodePoint(point);
+    })
     .replace(/\s+/g, " ")
     .trim();
   if (text.length <= limit) return text;
