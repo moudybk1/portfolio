@@ -58,9 +58,6 @@
   height: clamp(240px, 38dvh, 390px);
   border-radius: 14px;
 }
-.public-site.portfolio-deck .experience-media img {
-  filter: none;
-}
 .portfolio-deck .deck-work .experience-caption {
   padding: 0;
 }
@@ -431,10 +428,6 @@
   .portfolio-deck .deck-work .experience-brand h3 {
     font-size: 26px;
   }
-  .portfolio-deck .deck-work .experience-brand img {
-    width: 32px;
-    height: 32px;
-  }
   .portfolio-deck .deck-work .experience-description > p {
     font-size: 13px;
     line-height: 1.75;
@@ -783,10 +776,6 @@
     margin-bottom: 10px;
     gap: 12px;
   }
-  .portfolio-deck .deck-work .experience-brand img {
-    width: 28px;
-    height: 28px;
-  }
   .portfolio-deck .deck-work .experience-brand h3 {
     font-size: 22px;
   }
@@ -1096,10 +1085,6 @@
   .portfolio-deck .deck-work .experience-brand {
     margin-bottom: 8px;
     gap: 10px;
-  }
-  .portfolio-deck .deck-work .experience-brand img {
-    width: 26px;
-    height: 26px;
   }
   .portfolio-deck .deck-work .experience-brand h3 {
     font-size: 22px;

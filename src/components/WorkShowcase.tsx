@@ -1,17 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight } from "@phosphor-icons/react";
 import { useReducedMotion } from "@/components/useReducedMotion";
 
 type Experience = {
   name: string;
-  logo?: string;
+  logo: string;
+  brand: string;
+  fill?: boolean;
   description: string;
   tags: string[];
-  art: string;
-  artPosition?: string;
 };
 
 export default function WorkShowcase({ projects }: { projects: Experience[] }) {
@@ -124,26 +124,25 @@ export default function WorkShowcase({ projects }: { projects: Experience[] }) {
             data-selected={active === index}
             className="experience-card"
           >
-            <div className="experience-media">
-              <Image
-                src={project.art}
-                alt=""
-                fill
-                sizes="(min-width: 1536px) 643px, (min-width: 768px) 50vw, 90vw"
-                className="object-cover"
-                style={{ objectPosition: project.artPosition }}
-              />
+            {/* The project's logo as an app-style tile on its brand color. */}
+            <div
+              className="experience-media"
+              style={{ "--brand": project.brand } as CSSProperties}
+            >
+              <span
+                className="experience-logo"
+                data-fill={project.fill || undefined}
+              >
+                <Image
+                  src={project.logo}
+                  alt={`${project.name} logo`}
+                  width={180}
+                  height={180}
+                />
+              </span>
             </div>
             <div className="experience-caption">
               <div className="experience-brand">
-                {project.logo && (
-                  <Image
-                    src={project.logo}
-                    alt={`${project.name} logo`}
-                    width={42}
-                    height={42}
-                  />
-                )}
                 <h3>{project.name}</h3>
               </div>
               <div className="experience-description">

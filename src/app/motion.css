@@ -6,7 +6,7 @@
     animation: portfolio-cursor-blink 1.1s steps(1) infinite;
   }
   .portfolio-deck .deck-work[data-active="true"]
-    .experience-card[data-selected="true"] .experience-media img,
+    .experience-card[data-selected="true"] .experience-logo,
   .portfolio-deck .deck-playground[data-active="true"] .playground-preview img {
     animation: portfolio-media-settle 1100ms cubic-bezier(.22, 1, .36, 1);
   }

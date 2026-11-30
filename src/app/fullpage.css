@@ -477,10 +477,6 @@ body:has(.portfolio-deck) {
     margin-bottom: 12px;
     gap: 14px;
   }
-  .deck-work .experience-brand img {
-    width: 34px;
-    height: 34px;
-  }
   .deck-work .experience-brand h3 {
     font-size: 26px;
   }

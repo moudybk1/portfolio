@@ -52,9 +52,11 @@ const toolkit = [
   { name: "Sheets", role: "Operations", logo: "/logos/tools/sheets.svg" },
 ];
 
+// `brand` tints the logo panel; `fill` marks logos that bring their own tile.
 const work = [
   {
     name: "Nansen AI",
+    brand: "#00fea6",
     logo: "/logos/nansen.png",
     description:
       "Web3 analytics support, user education, and community question handling.",
@@ -62,6 +64,7 @@ const work = [
   },
   {
     name: "XAI Games",
+    brand: "#ff0030",
     logo: "/logos/xai.png",
     description:
       "Community support for gaming users, onboarding questions, and ticket hygiene.",
@@ -69,6 +72,7 @@ const work = [
   },
   {
     name: "Nosana",
+    brand: "#10e80c",
     logo: "/logos/nosana.png",
     description:
       "Support for decentralized infrastructure users across social and help channels.",
@@ -76,6 +80,8 @@ const work = [
   },
   {
     name: "Pyth Data",
+    brand: "#7c5cff",
+    fill: true,
     logo: "/logos/pyth.png",
     description:
       "Community support for a decentralized price data network, helping users and builders find their way around the ecosystem.",
@@ -83,6 +89,7 @@ const work = [
   },
   {
     name: "AELF Chain",
+    brand: "#2b5eba",
     logo: "/logos/aelf.png",
     description:
       "Support and community handling for a multi-chain Layer 1 ecosystem, from wallet questions to network updates.",
@@ -90,6 +97,8 @@ const work = [
   },
   {
     name: "ZTX",
+    brand: "#ffffff",
+    fill: true,
     logo: "/logos/ztx.png",
     description:
       "Community support for a Web3 virtual world and creator platform, covering onboarding questions and user reports.",
@@ -97,6 +106,8 @@ const work = [
   },
   {
     name: "Aurory",
+    brand: "#24b6d4",
+    fill: true,
     logo: "/logos/aurory.png",
     description:
       "Community support for a Solana gaming franchise, covering player questions, onboarding and game issues.",
@@ -108,37 +119,6 @@ const contact = {
   email: "moudy.eth@gmail.com",
   telegram: "mowdylowdy",
 };
-
-const experienceArt = [
-  {
-    src: "/images/project-nansen-app.webp",
-    position: "50% 85%",
-  },
-  {
-    src: "/images/project-xai-riftstorm.webp",
-    position: "50% 30%",
-  },
-  {
-    src: "/images/project-nosana-workloads.webp",
-    position: "50% 65%",
-  },
-  {
-    src: "/images/project-pyth-terminal.webp",
-    position: "0% 50%",
-  },
-  {
-    src: "/images/project-aelf-logo.webp",
-    position: "50% 50%",
-  },
-  {
-    src: "/images/project-ztx-key-art.webp",
-    position: "50% 50%",
-  },
-  {
-    src: "/images/project-aurory-seekers.webp",
-    position: "50% 50%",
-  },
-];
 
 export default async function Home() {
   const posts = (await listPublishedPosts()).slice(0, 3);
@@ -210,13 +190,7 @@ export default async function Home() {
                 Teams I&apos;ve helped support their users.
               </h2>
             </div>
-            <WorkShowcase
-              projects={work.map((project, index) => ({
-                ...project,
-                art: experienceArt[index].src,
-                artPosition: experienceArt[index].position,
-              }))}
-            />
+            <WorkShowcase projects={work} />
           </div>
         </div>
       </section>
