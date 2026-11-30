@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
+import { ArrowUpRight } from "@phosphor-icons/react";
 
 type Experience = {
   name: string;
+  url: string;
   logo: string;
   brand: string;
   // How much of the tile the mark fills; wide or round marks need more.
@@ -57,6 +59,16 @@ export default function WorkWall({ projects }: { projects: Experience[] }) {
               ))}
             </ul>
             <p>{project.description}</p>
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="work-visit"
+            >
+              {new URL(project.url).host}
+              <span className="sr-only"> (opens in a new tab)</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           </div>
         ))}
       </div>

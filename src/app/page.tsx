@@ -56,6 +56,7 @@ const toolkit = [
 const work = [
   {
     name: "Nansen AI",
+    url: "https://nansen.ai",
     brand: "#00fea6",
     logo: "/logos/nansen.png",
     description:
@@ -64,6 +65,7 @@ const work = [
   },
   {
     name: "XAI Games",
+    url: "https://xai.games",
     brand: "#ff0030",
     logo: "/logos/xai.svg",
     description:
@@ -72,6 +74,7 @@ const work = [
   },
   {
     name: "Nosana",
+    url: "https://nosana.com",
     brand: "#10e80c",
     logo: "/logos/nosana.svg",
     description:
@@ -80,6 +83,7 @@ const work = [
   },
   {
     name: "Pyth Data",
+    url: "https://pyth.network",
     brand: "#7c5cff",
     logoSize: "50%",
     logo: "/logos/pyth.svg",
@@ -89,6 +93,7 @@ const work = [
   },
   {
     name: "AELF Chain",
+    url: "https://aelf.com",
     brand: "#266cd3",
     logo: "/logos/aelf.svg",
     description:
@@ -97,6 +102,7 @@ const work = [
   },
   {
     name: "ZTX",
+    url: "https://ztx.io",
     brand: "#ffffff",
     logoSize: "72%",
     logo: "/logos/ztx.svg",
@@ -106,6 +112,7 @@ const work = [
   },
   {
     name: "Aurory",
+    url: "https://aurory.io",
     brand: "#24b6d4",
     logoSize: "74%",
     logo: "/logos/aurory.png",
