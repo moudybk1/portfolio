@@ -31,7 +31,7 @@ const components: Components = {
             alt={alt ?? ""}
             width={media.width}
             height={media.height}
-            sizes="(max-width: 767px) calc(100vw - 40px), 840px"
+            sizes="(max-width: 767px) calc(100vw - 40px), 680px"
           />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element -- external URLs are not optimized

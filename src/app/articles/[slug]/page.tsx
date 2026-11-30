@@ -114,7 +114,7 @@ export default async function ArticlePage({ params }: Props) {
                   alt=""
                   width={cover.width}
                   height={cover.height}
-                  sizes="(max-width: 1119px) calc(100vw - 40px), 1040px"
+                  sizes="(max-width: 767px) calc(100vw - 40px), 680px"
                   preload
                 />
               ) : (

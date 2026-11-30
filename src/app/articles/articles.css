@@ -287,13 +287,14 @@
 }
 
 /* Article ---------------------------------------------------------------- */
-/* One 680px reading column; the cover and in-text images may run wider. */
+/* One 680px reading column; the cover and every image share its edges. */
 .post {
   width: min(100% - 112px, 1040px);
   margin-inline: auto;
   padding-block: 64px 112px;
 }
 .post-header,
+.post-hero,
 .post-footer,
 .post > .article-body {
   max-width: 680px;
@@ -602,12 +603,27 @@
 .article-body .article-figure {
   margin-block: 2em;
 }
+/* A picture under a heading belongs to that section, so it sits close. */
+.article-body > :is(h2, h3, h4) + .article-figure {
+  margin-top: 0.8em;
+}
+.article-body > .article-figure:first-child {
+  margin-top: 0;
+}
 .article-figure img {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 80vh;
+  object-fit: contain;
   border-radius: 10px;
   background: var(--surface, var(--card));
+}
+/* Linked images carry no size, so hold a 16:9 space until they load and
+   the text below does not jump while someone is reading it. */
+.post-hero img:not([width]),
+.article-figure img:not([width]) {
+  aspect-ratio: auto 16 / 9;
 }
 .article-figure figcaption {
   margin-top: 12px;
@@ -618,13 +634,6 @@
   text-align: center;
   text-wrap: pretty;
 }
-/* On wide screens, images step out of the text column a little. */
-@media (min-width: 1000px) {
-  .post .article-figure {
-    margin-inline: -80px;
-  }
-}
-
 /* Admin editor: the article is written in its published styles. --------- */
 .editor-title {
   display: block;
