@@ -1,20 +1,10 @@
 import Image from "next/image";
-import { Source_Serif_4 } from "next/font/google";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { ElementContent } from "hast";
 import { parseMediaUrl } from "@/lib/media-url";
 import { splitParagraphs } from "@/lib/markdown";
-
-// A book face for long reading; headings and UI keep the site's sans.
-const serif = Source_Serif_4({
-  variable: "--font-reading",
-  subsets: ["latin"],
-  weight: "variable",
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  display: "swap",
-});
+import { readingFont } from "@/lib/reading-font";
 
 const isImage = (child: ElementContent) =>
   child.type === "element" && child.tagName === "img";
@@ -74,7 +64,7 @@ const components: Components = {
 
 export default function ArticleBody({ content }: { content: string }) {
   return (
-    <div className={`article-body ${serif.variable}`}>
+    <div className={`article-body ${readingFont.variable}`}>
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
         {splitParagraphs(content)}
       </ReactMarkdown>

@@ -3,6 +3,8 @@
 // Lines that carry on the block above them: lists, quotes, tables, indents.
 const CONTINUES = /^(\s|[-*+] |\d+[.)] |>|\|)/;
 const FENCE = /^\s*(```|~~~)/;
+// A line break inside a paragraph (Shift+Enter in the editor).
+const HARD_BREAK = /( {2}|\\)$/;
 
 // Writers press Enter once to start a new paragraph, as in any editor, but
 // Markdown joins such lines into one paragraph. Give each line its own block,
@@ -17,6 +19,7 @@ export function splitParagraphs(markdown: string): string {
         inFence ||
         index === 0 ||
         !lines[index - 1].trim() ||
+        HARD_BREAK.test(lines[index - 1]) ||
         !line.trim() ||
         CONTINUES.test(line);
       if (FENCE.test(line)) inFence = !inFence;

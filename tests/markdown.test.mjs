@@ -24,6 +24,11 @@ test("lists, quotes, tables and code keep their single line breaks", () => {
   }
 });
 
+test("a line break inside a paragraph stays a line break", () => {
+  assert.equal(splitParagraphs("Roses are red,  \nviolets are blue."), "Roses are red,  \nviolets are blue.");
+  assert.equal(splitParagraphs("One\\\nTwo"), "One\\\nTwo");
+});
+
 test("text after a list or code block starts a new paragraph", () => {
   assert.equal(splitParagraphs("- item\nAfter."), "- item\n\nAfter.");
   assert.equal(splitParagraphs("```\ncode\n```\nAfter."), "```\ncode\n```\n\nAfter.");

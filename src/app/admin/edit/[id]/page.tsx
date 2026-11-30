@@ -18,22 +18,15 @@ export default async function EditPostPage({ params }: Props) {
 
   return (
     <main className="flex-1">
-      <div className="mx-auto max-w-3xl px-6 py-16">
+      <div className="mx-auto max-w-[728px] px-6 pb-24 pt-10">
         <Link
           href="/admin"
-          className="text-sm text-muted transition-colors hover:text-foreground"
+          className="mb-4 inline-block text-sm text-muted transition-colors hover:text-foreground"
         >
-          ← Back to admin
+          ← All articles
         </Link>
-        <h1 className="mt-6 text-2xl font-semibold tracking-tight">
-          Edit article
-        </h1>
-        <p className="mt-1 font-mono text-xs text-muted">/articles/{post.slug}</p>
-        <PostForm
-          post={post}
-          action={updatePostAction}
-          submitLabel="Save changes"
-        />
+        <h1 className="sr-only">Edit article</h1>
+        <PostForm post={post} action={updatePostAction} />
       </div>
     </main>
   );

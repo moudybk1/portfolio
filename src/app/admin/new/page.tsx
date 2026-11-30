@@ -11,17 +11,15 @@ export default async function NewPostPage() {
 
   return (
     <main className="flex-1">
-      <div className="mx-auto max-w-3xl px-6 py-16">
+      <div className="mx-auto max-w-[728px] px-6 pb-24 pt-10">
         <Link
           href="/admin"
-          className="text-sm text-muted transition-colors hover:text-foreground"
+          className="mb-4 inline-block text-sm text-muted transition-colors hover:text-foreground"
         >
-          ← Back to admin
+          ← All articles
         </Link>
-        <h1 className="mt-6 text-2xl font-semibold tracking-tight">
-          New article
-        </h1>
-        <PostForm action={createPostAction} submitLabel="Create article" />
+        <h1 className="sr-only">New article</h1>
+        <PostForm action={createPostAction} />
       </div>
     </main>
   );
